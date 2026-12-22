@@ -1,0 +1,7 @@
+ESP32 MMDVM Hotspot - Waveshare 4B v0.12.0 Full Touch Control RC
+Source candidate based on v0.11.0.
+Target PlatformIO compilation NOT RUN: ESP32-S3 toolchain unavailable.
+No firmware.bin supplied. Host tests and source checks are not target compilation.
+See docs/TOUCH_ADMIN.md for scope, field testing and remaining limitations.
+
+Windows / ESP32-S3 compile hotfix: qualified W4BAdmin state references to avoid ROM STATUS::BUSY collision. Host reproduction of exact error passed after fix. Full ESP32-S3 compilation remains pending.

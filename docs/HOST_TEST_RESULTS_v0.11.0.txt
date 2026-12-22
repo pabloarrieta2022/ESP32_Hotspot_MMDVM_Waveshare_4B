@@ -1,0 +1,57 @@
+atlas Santa Fe: 3.30 zoom, 229 highlighted samples
+atlas Cordoba: 3.30 zoom, 292 highlighted samples
+atlas Mendoza: 3.30 zoom, 255 highlighted samples
+atlas Tierra del Fuego: 3.30 zoom, 38 highlighted samples
+atlas Buenos Aires: 3.30 zoom, 525 highlighted samples
+atlas CABA: 11.00 zoom, 10 highlighted samples
+orbital Santa Fe: 3.30 zoom, 360 highlighted samples
+orbital Cordoba: 3.30 zoom, 458 highlighted samples
+orbital Mendoza: 3.30 zoom, 404 highlighted samples
+orbital Tierra del Fuego: 3.30 zoom, 62 highlighted samples
+orbital Buenos Aires: 3.30 zoom, 826 highlighted samples
+orbital CABA: 11.00 zoom, 17 highlighted samples
+PASS: Argentine region focus, both themes, return to globe and PSRAM lifecycle
+AR: 464 highlighted samples; centered marker fffb
+ES: 88 highlighted samples; centered marker fffb
+DE: 56 highlighted samples; centered marker fffb
+JP: 80 highlighted samples; centered marker fffb
+BR: 1328 highlighted samples; centered marker fffb
+US: 1409 highlighted samples; centered marker fffb
+Solar equinox/solstices, perspective, highlighted country, day/night and tilt PASS
+PASS: six distinct map themes, smart/static/continuous/manual decisions, idle home, same-country no redraw, scratch lifecycle and optional provincial return
+PASS: globe touch zones, camera pan/return, 246 local RLE flag records validated
+PASS: real UTC far-side illumination, one-minute update, invalid-time fallback, highlight and reuse of globe canvas
+PASS: style 0, all 24 jurisdictions rendered
+PASS: style 1, all 24 jurisdictions rendered
+PASS: style 2, all 24 jurisdictions rendered
+PASS: style 3, all 24 jurisdictions rendered
+PASS: style 4, all 24 jurisdictions rendered
+PASS: style 5, all 24 jurisdictions rendered
+PASS: style 6, all 24 jurisdictions rendered
+PASS: callsign validation, priority, UTC day/night, 168 views, style switching, home and pan
+PASS: bounded messages and ACK, max lengths, delimiter, forbidden topics/control bytes
+PASS: PSRAM fail/disable, queue limit, idle/OTA, broker staging, publish/ACK/dedup, timeout, DMR metadata
+PASS: 42 fixed keys, native profile, factory AP, marker and partition map
+PASS: direct framebuffer, v3 fonts, World-first, foreground lifecycle, wake/screensaver policy, WiFi/reset, authenticated web
+127.0.0.1 - - [21/Dec/2026 11:20:21] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:20:21] "GET /weather?latitude=999&longitude=2 HTTP/1.1" 400 -
+127.0.0.1 - - [21/Dec/2026 11:20:21] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:20:21] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Dec/2026 11:20:21] "GET /other HTTP/1.1" 404 -
+PASS: relay endpoint, coordinate validation, fixed HTTPS upstream and cache (mock upstream)
+PASS: LAN push payload, Basic auth and private IP restriction (mock HTTP)
+PASS: RC2 clock bounds/recovery, full-width patterns, manual credits, PSRAM JSON, bounded NVS cache and authenticated controls (source contracts)
+PASS: lazy PSRAM only, switch preflight, UART ownership, native profiles and Hoseline preservation (source contracts)
+PASS: unique web IDs, re-render, independent KEY3, geometry and general save payloads, independent unsaved drafts
+PASS: eight modes in LCD/web; new bridges PSRAM preflight and release; flags and touch rules
+PASS: messaging DOM data, text-only rendering, broker secret omitted and clear intent
+PASS: provincial callsign wiring for live/last-heard/demo, all styles and existing refresh limit
+PASS /tmp/tmpe844681a/desktop.html: 46875 B response, max streamed chunk 5915 B
+PASS /tmp/tmpe844681a/messages.html: 32168 B response, max streamed chunk 5915 B
+PASS: original streamed stylesheet, navbar, links, footer, theme, dialogs, route auth, unique IDs and hardware forms
+PASS: six AMBE+2 bridge streams, 900 synthetic frames, eight mode masks, RF mappings and POCSAG bits
+PASS: 900 synthetic IMBE voice frames, VW/P25 bit-exact with silence padding
+PASS: QR generation
+PASS: shared web/native callback, bounds, secret preservation, conflict, radio/OTA/RAM guards, PSRAM failure, language
+PASS: 50 forms / shared endpoints, all original menu URLs, 8 groups, language and no additional task
+Host tests complete; hardware validation remains separate.
