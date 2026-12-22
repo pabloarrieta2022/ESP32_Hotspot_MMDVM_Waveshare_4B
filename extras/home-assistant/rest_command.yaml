@@ -1,0 +1,11 @@
+# Integrar bajo rest_command: en configuration.yaml / packages según instalación.
+w4b_weather_push:
+  url: !secret w4b_weather_url
+  method: POST
+  username: !secret w4b_weather_user
+  password: !secret w4b_weather_password
+  content_type: application/json
+  payload: >-
+    {{ {"city": city | int, "temp": temp | float, "apparent": apparent | float,
+        "humidity": humidity | float, "wind": wind | float,
+        "code": code | int, "day": day | int} | to_json }}
