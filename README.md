@@ -50,6 +50,21 @@ Este port integra las funciones Waveshare en la interfaz web original, con su ba
 
 ![Full Touch Control RC · cabecera del port](docs/images/social-preview-v012.png)
 
+
+
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 48 57 AM" src="https://github.com/user-attachments/assets/c7c8d94e-07b8-4ddd-8a2e-7f14e9788b82" />
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 57 09 AM" src="https://github.com/user-attachments/assets/23f75cd8-f6ed-40ed-b4b2-1d5454ff7247" />
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 40 25 AM" src="https://github.com/user-attachments/assets/e14efcd7-8f9c-4ebf-bbf2-919f62b8eabc" />
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 55 23 AM" src="https://github.com/user-attachments/assets/52a58040-12e3-4b02-8c44-7eab8d03dd32" />
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 55 03 AM" src="https://github.com/user-attachments/assets/70261c21-3156-4a32-b248-0f67bbb8ee76" />
+<img width="300" height="520" alt="WhatsApp Image 2026-12-21 at 10 55 03 AM" src="https://github.com/user-attachments/assets/b5447916-fbe8-49dd-8be0-1b24571a7f7c" />
+
+
+
+
+
+
+
 Este firmware ejecuta el host de radio digital en ESP32-S3 y utiliza un módem MMDVM externo conectado por UART. Integra conectividad Wi-Fi, administración web y una interfaz táctil de 480 × 480, con módulos opcionales subordinados a la función de radio.
 
 <p align="center"><img src="docs/images/zoom-provincial-0101.png" width="100%" alt="Zoom provincial por indicativo, renderizado del motor C++ en PC"/></p>
