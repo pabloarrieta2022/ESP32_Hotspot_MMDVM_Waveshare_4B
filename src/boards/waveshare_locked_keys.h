@@ -1,0 +1,51 @@
+#pragma once
+#include <Arduino.h>
+// Discard legacy hardware keys on all NVS paths.
+inline constexpr const char* W4B_LOCKED_KEYS[] = {
+  "led_pin",
+  "button_pin",
+  "oled_en",
+  "oled_sh1106",
+  "i2c_sda",
+  "i2c_scl",
+  "oled_addr",
+  "oled_w",
+  "oled_h",
+  "sdcard_en",
+  "spi_miso",
+  "spi_mosi",
+  "spi_sclk",
+  "sd_cs",
+  "eth_enabled",
+  "eth_miso",
+  "eth_mosi",
+  "eth_sclk",
+  "eth_cs",
+  "eth_int",
+  "eth_rst",
+  "eth_addr",
+  "mmdvm_rx",
+  "mmdvm_tx",
+  "mmdvm_boot",
+  "mmdvm_rst",
+  "mmdvm_wakeup",
+  "mmdvm_baud",
+  "enc_a",
+  "enc_b",
+  "enc_chk",
+  "tft_flip",
+  "tft_timeout",
+  "tft_bright",
+  "pwr_mode",
+  "ota_en",
+  "fw_banner",
+  "fw_chk_h",
+  "eth_debug",
+  "eth_cto",
+  "ota_pass",
+  "ota_port",
+};
+inline bool waveshareLockedKey(const String &key) {
+  for (auto k : W4B_LOCKED_KEYS) if (key == k) return true;
+  return false;
+}

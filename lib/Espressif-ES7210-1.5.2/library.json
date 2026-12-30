@@ -1,0 +1,1 @@
+{"name":"EspressifES7210","version":"1.5.2","description":"Unmodified ES7210 driver subset of Espressif esp_codec_dev","frameworks":"arduino","platforms":"espressif32","license":"Apache-2.0","build":{"srcFilter":["+<es7210.c>","+<esp_codec_dev_if.c>"]}}

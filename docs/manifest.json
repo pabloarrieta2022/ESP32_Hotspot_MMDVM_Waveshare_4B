@@ -1,0 +1,16 @@
+{
+  "name": "MMDVM Hotspot \u00b7 Waveshare 4B",
+  "version": "v1.0.0",
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "firmware/firmware.factory.bin?v=v1.0.0",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

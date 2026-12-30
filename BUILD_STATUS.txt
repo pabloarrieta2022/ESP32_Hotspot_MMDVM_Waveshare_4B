@@ -1,0 +1,24 @@
+ESP32 MMDVM Hotspot — Waveshare 4B Release 1.0.0
+By Pablo Arrieta © 2027 | Build ID: 20261230_W4B_1.0.0_RELEASE1
+Target: waveshare-4b / ESP32-S3 N16R8, Arduino ESP32 3.3.8,
+PlatformIO 6.1.19, pioarduino 55.03.38.
+
+2026-12-30: complete target build SUCCESS.
+Static RAM: 90,872 / 327,680 bytes (27.7%).
+Linked flash: 5,540,170 / 6,291,456 bytes (88.1%).
+OTA image: 5,540,576 bytes (88.1% of 6 MiB slot).
+Factory image: 5,671,648 bytes (bootloader, partitions, OTA selector, app0).
+Host regression suite (--with-bin): SUCCESS, 71 PASS lines.
+All images, board marker, offsets and SHA-256 verified; see webflasher/firmware.
+WebFlasher: actual desktop and mobile Chromium rendering, no JS exceptions.
+Simulated serial driver: success, interrupted write, incompatible chip, invalid SHA.
+No serial hardware attached; the browser tests do not prove physical flashing.
+WebFlasher static update: no count, no persistent flash history, no telemetry.
+
+OTA: notices before pausing RGB and after safe resume, not a guarantee of no
+black screen while the DMA/PSRAM bus is parked. Web authorization retained.
+No physical board tested with Release 1.0.0; previous field-tested behavior
+does not establish physical validation of the new build. Runtime RAM/PSRAM,
+display noise, battery, audible audio, RF, WIRES-X, and OTA must be tested.
+No automatic external firmware update or device MAC telemetry.
+See docs/VALIDACION.md.

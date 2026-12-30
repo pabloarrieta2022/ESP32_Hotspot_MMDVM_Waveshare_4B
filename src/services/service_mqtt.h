@@ -1,0 +1,35 @@
+/*
+ * ESP32 MMDVM Hotspot
+ * Copyright (c) 2025-2026 PD2EMC and PD8JO
+ *
+ * Amateur Radio Non-Commercial License: free for licensed radio amateurs,
+ * no commercial use without the written consent of the authors.
+ * See LICENSE in the project root:
+ * https://github.com/javastraat/esp32_mmdvm_hotspot
+ */
+
+/*
+ * service_mqtt.h - MQTT Client for publishing system data
+ */
+
+#ifndef SERVICE_MQTT_H
+#define SERVICE_MQTT_H
+
+#include <Arduino.h>
+#include <PubSubClient.h>
+
+// MQTT status
+extern bool mqttConnected;
+extern unsigned long lastMqttAttempt;
+
+// Initialize MQTT task
+void initMqttTask();
+
+// Publish functions
+bool publishMqtt(const char *topic, const char *payload);
+bool publishMqtt(const char *topic, String payload);
+
+// Status check
+bool isMqttConnected();
+
+#endif

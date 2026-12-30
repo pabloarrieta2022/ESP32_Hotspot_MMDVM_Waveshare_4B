@@ -1,0 +1,93 @@
+#include "src/display/w4b_touch_admin.h"
+/*
+ * ESP32 MMDVM Hotspot
+ * Copyright (c) 2025-2026 PD2EMC and PD8JO
+ *
+ * Amateur Radio Non-Commercial License: free for licensed radio amateurs,
+ * no commercial use without the written consent of the authors.
+ * See LICENSE in the project root:
+ * https://github.com/javastraat/esp32_mmdvm_hotspot
+ */
+
+/*
+ * web_handlers_espnow_settings.cpp - ESP-NOW / UniversalMesh Settings API Routes
+ *
+ * Routes:
+ *   POST /api/save-espnow-sender    sender enable, debug flag
+ *   POST /api/reset-espnow-sender   reset sender settings to defaults
+ *   POST /api/save-espnow-modes     DMR + POCSAG forward toggles, DMR mesh hops (TTL 0-4)
+ *   POST /api/reset-espnow-modes    reset mode settings to defaults
+ *   GET  /api/espnow-peer-status    mesh status JSON (live, no reboot needed)
+ *
+ * Setting changes take effect at next boot (ESP-NOW is initialized once in setup()).
+ */
+
+#include "src/web/handlers/web_handlers_espnow_settings.h"
+#include "src/system/system_webserver.h"
+#include "src/system/system_logger.h"
+#include "src/services/system_espnow.h"
+#include "include/config.h"
+extern void saveSettings();
+
+void registerEspnowSettingsRoutes()
+{
+  // ── Sender ────────────────────────────────────────────────────────────────
+
+  W4BAdmin::bind(server, "/api/save-espnow-sender", [](W4BAdmin::Request &server) {
+    if (!server.hasArg("sender") || !server.hasArg("debug")) {
+      server.send(400, "text/plain", "ERROR: Missing parameters");
+      return;
+    }
+    espnowSenderEnabled = (server.arg("sender") == "1");
+    espnowDebug         = (server.arg("debug") == "1");
+    saveSettings();
+    addLogMessage("[MESH] Sender settings saved. Sender: " + String(espnowSenderEnabled ? "on" : "off") +
+                  " Debug: " + String(espnowDebug ? "on" : "off"));
+    server.send(200, "text/plain", "UniversalMesh sender settings saved. Reboot to apply.");
+  });
+
+  server.on("/api/reset-espnow-sender", HTTP_POST, []() {
+    espnowSenderEnabled = ESPNOW_SENDER;
+    espnowDebug         = ESPNOW_DEBUG;
+    saveSettings();
+    addLogMessage("[MESH] Sender settings reset to default");
+    server.send(200, "text/plain", "UniversalMesh sender settings reset to default. Reboot to apply.");
+  });
+
+  // ── Protocol Modes ────────────────────────────────────────────────────────
+
+  W4BAdmin::bind(server, "/api/save-espnow-modes", [](W4BAdmin::Request &server) {
+    if (!server.hasArg("dmr") || !server.hasArg("pocsag")) {
+      server.send(400, "text/plain", "ERROR: Missing parameters");
+      return;
+    }
+    espnowDmrEnabled    = (server.arg("dmr") == "1");
+    espnowPocsagEnabled = (server.arg("pocsag") == "1");
+    if (server.hasArg("hops")) {
+      int hops = server.arg("hops").toInt();
+      espnowDmrHops = (uint8_t)constrain(hops, 0, 4);
+    }
+    saveSettings();
+    addLogMessage("[MESH] Modes saved. DMR: " + String(espnowDmrEnabled ? "on" : "off") +
+                  " POCSAG: " + String(espnowPocsagEnabled ? "on" : "off") +
+                  " DMR hops: " + String(espnowDmrHops));
+    server.send(200, "text/plain", "UniversalMesh mode settings saved.");
+  });
+
+  server.on("/api/reset-espnow-modes", HTTP_POST, []() {
+    espnowDmrEnabled    = ESPNOW_DMR;
+    espnowPocsagEnabled = ESPNOW_POCSAG;
+    espnowDmrHops       = ESPNOW_DMR_HOPS;
+    saveSettings();
+    addLogMessage("[MESH] Mode settings reset to default");
+    server.send(200, "text/plain", "UniversalMesh mode settings reset to default.");
+  });
+
+  // ── Mesh status ───────────────────────────────────────────────────────────
+  // Returns JSON array with per-peer ACK status (live, no reboot required).
+  // Used by the web UI to show colored status dots next to each receiver MAC.
+
+  server.on("/api/espnow-peer-status", HTTP_GET, []() {
+    server.send(200, "application/json", espnowGetPeerStatusJson());
+  });
+}

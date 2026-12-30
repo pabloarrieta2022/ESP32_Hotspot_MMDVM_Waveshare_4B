@@ -1,0 +1,61 @@
+# PlatformIO and editors
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+esp32_mmdvm_hotspot.ino.cpp
+src/system/build_stamp.h
+
+# Build and release outputs (generated; attach only to Releases)
+bin/*.bin
+bin/SHA256SUMS.txt
+*.elf
+*.map
+*.o
+*.a
+*.zip
+dist/
+build/
+
+# Private data — never commit device dumps or secrets
+.env
+.env.*
+secrets.yaml
+secrets.yml
+*.log
+*.dump
+*.pcap
+*.pcapng
+*.backup
+*.bak
+config-export*
+w4b-debug*.json
+*.sqlite
+*.db
+.DS_Store
+Thumbs.db
+
+# Terminal LAN secrets / operator-supplied codecs
+extras/radio-terminal/.env
+extras/radio-terminal/codecs/*
+!extras/radio-terminal/codecs/README.md
+
+# Versioned public resources of this exact board
+!assets/upstream/images/bootlogos/bootlogos.zip
+!assets/upstream/images/bootlogos_tft/bootlogo_tft.zip
+!webflasher/firmware/*.bin
+!webflasher/firmware/SHA256SUMS.txt
+
+# Frozen browser vocoder bundle & templates are source/release inputs, not build output.
+!assets/upstream/tools/voice-wasm/dist/
+!assets/upstream/tools/voice-wasm/dist/**
+!.env.example
+
+# Static Pages source, identical to webflasher/firmware.
+!docs/firmware/*.bin
+!docs/firmware/SHA256SUMS.txt

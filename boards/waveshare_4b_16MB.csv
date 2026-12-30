@@ -1,0 +1,12 @@
+# ESP32-S3 Touch LCD 4B hotspot board — 16 MB flash, no SD card
+# app0/app1 : 6 MiB each. Install by USB on a clean board to establish this layout.
+# spiffs    : ~3.9 MB — local storage for the DMR database, bootlogos, etc. in place of an SD card
+# coredump  : 64 KB at the end of flash
+#
+# Name,     Type, SubType,  Offset,    Size,
+nvs,        data, nvs,      0x9000,    0x15000,
+otadata,    data, ota,      0x1e000,   0x2000,
+app0,       app,  ota_0,    0x20000,   0x600000,
+app1,       app,  ota_1,    0x620000,  0x600000,
+spiffs,     data, spiffs,   0xC20000,  0x3D0000,
+coredump,   data, coredump, 0xFF0000,  0x10000,

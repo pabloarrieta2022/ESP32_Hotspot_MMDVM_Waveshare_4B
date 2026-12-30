@@ -1,0 +1,9 @@
+services:
+  radio-terminal:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./codecs:/codecs:ro
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,11 @@
+services:
+  weather-push:
+    image: python:3.12-alpine
+    command: ["python", "-u", "/app/push_to_hotspot.py"]
+    volumes:
+      - ./push_to_hotspot.py:/app/push_to_hotspot.py:ro
+    env_file: .env
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]

@@ -1,0 +1,6 @@
+PASS actual WebFlasher desktop render, images, vendor import and no JS exceptions
+PASS mobile layout no horizontal overflow
+PASS mock WebSerial success
+PASS mock WebSerial failure
+PASS mock WebSerial wrongchip
+PASS mock WebSerial badsha

@@ -1,0 +1,41 @@
+ESP32 MMDVM Hotspot - Waveshare 4B Release 1.0.0
+=========================================================
+Solo para Waveshare ESP32-S3-Touch-LCD-4B, N16R8 y la tabla
+de particiones de nuestro port. No usar en LCD 2, 4.3B u otras placas.
+
+El error ESP_ERR_OTA_ROLLBACK_INVALID_STATE se produce en el firmware
+actual si el arranque esta PENDING_VERIFY. Un BIN mas nuevo no puede
+reparar el actualizador antiguo antes de que sea instalado.
+
+1. Si puedes, guarda una copia de la configuracion. Ten alimentacion estable.
+2. Descomprime TODO el ZIP en una carpeta de Windows.
+3. Conecta USB-to-UART (no el UART H3 del modem). Cierra el monitor serie.
+4. Ejecuta RECUPERAR-OTA.bat. Requiere Python 3 con launcher py e Internet
+   para instalar esptool 5.2.0. Escribe el COM correcto y SI.
+5. Si no conecta: mantén BOOT, pulsa RESET, suelta RESET y BOOT.
+   Ejecuta de nuevo el BAT. Si a 460800 falla, usa:
+     py recuperar_ota.py --port COM5 --baud 115200
+   Cambia COM5 por el puerto real.
+6. El programa verifica las tres sumas SHA256 y lee la tabla de
+   particiones. Si no coincide exactamente, no escribe nada.
+7. Graba y verifica app0, luego restaura el selector de arranque OTA
+   (boot_app0.bin oficial del toolchain). No borra toda la flash.
+8. Al finalizar suelta BOOT, pulsa RESET y revisa la version:
+   20261230_W4B_1.0.0_RELEASE1.
+9. Espera 60 segundos en reposo. En la web, Firmware, comprueba
+   la particion y que OTA este habilitada (VALID, UNDEFINED o NO_METADATA,
+   según corresponda a arranque cableado).
+   No cambies de particion ni reinicies durante una confirmacion.
+
+Rangos modificados: app0 0x20000-0x61ffff; otadata 0x1e000-0x1ffff.
+No se modifican NVS (0x9000-0x1dfff), app1 (0x620000...), bootloader,
+tabla de particiones ni archivos. Se reinicia el historial/selector OTA
+para arrancar app0: no se conserva su historial anterior.
+Si se interrumpe la escritura, repite el procedimiento por USB; no borres
+la flash. El kit no recupera configuracion ya perdida ni una tabla distinta.
+No se ha probado fisicamente en una placa: cotejo de tabla, imagen y
+rangos, pruebas host y compilacion si; el resultado fisico debe verificarse.
+
+Soporte y firmware: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b
+Credito proyecto original: PD2EMC y PD8JO.
+Adaptacion Waveshare 4B: Pablo Arrieta.

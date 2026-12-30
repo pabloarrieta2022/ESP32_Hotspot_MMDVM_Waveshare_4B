@@ -1,0 +1,18 @@
+name: Propuesta / Feature request
+description: Mejora de interfaz, radio, servicios o documentación
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: request
+    attributes:
+      label: Problema y mejora propuesta
+    validations:
+      required: true
+  - type: textarea
+    id: resource
+    attributes:
+      label: Impacto previsto en estabilidad, RAM, PSRAM, flash y RF
+  - type: textarea
+    id: tests
+    attributes:
+      label: Cómo verificaríamos que funciona

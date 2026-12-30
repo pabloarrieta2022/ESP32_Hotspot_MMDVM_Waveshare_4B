@@ -1,0 +1,113 @@
+PASS: original ES7210 driver on simulated I2C: 3 start/stop cycles, register format/gain/mute, failure path (90 reads, 225 writes)
+atlas Santa Fe: 3.30 zoom, 229 highlighted samples
+atlas Cordoba: 3.30 zoom, 292 highlighted samples
+atlas Mendoza: 3.30 zoom, 255 highlighted samples
+atlas Tierra del Fuego: 3.30 zoom, 38 highlighted samples
+atlas Buenos Aires: 3.30 zoom, 525 highlighted samples
+atlas CABA: 11.00 zoom, 10 highlighted samples
+orbital Santa Fe: 3.30 zoom, 360 highlighted samples
+orbital Cordoba: 3.30 zoom, 458 highlighted samples
+orbital Mendoza: 3.30 zoom, 404 highlighted samples
+orbital Tierra del Fuego: 3.30 zoom, 62 highlighted samples
+orbital Buenos Aires: 3.30 zoom, 826 highlighted samples
+orbital CABA: 11.00 zoom, 17 highlighted samples
+PASS: Argentine region focus, both themes, return to globe and PSRAM lifecycle
+AR: 464 highlighted samples; centered marker fffb
+ES: 88 highlighted samples; centered marker fffb
+DE: 56 highlighted samples; centered marker fffb
+JP: 80 highlighted samples; centered marker fffb
+BR: 1328 highlighted samples; centered marker fffb
+US: 1409 highlighted samples; centered marker fffb
+Solar equinox/solstices, perspective, highlighted country, day/night and tilt PASS
+PASS: six distinct map themes, smart/static/continuous/manual decisions, idle home, same-country no redraw, scratch lifecycle and optional provincial return
+PASS: globe touch zones, camera pan/return, 246 local RLE flag records validated
+PASS: real UTC far-side illumination, one-minute update, invalid-time fallback, highlight and reuse of globe canvas
+PASS: style 0, all 24 jurisdictions rendered
+PASS: style 1, all 24 jurisdictions rendered
+PASS: style 2, all 24 jurisdictions rendered
+PASS: style 3, all 24 jurisdictions rendered
+PASS: style 4, all 24 jurisdictions rendered
+PASS: style 5, all 24 jurisdictions rendered
+PASS: style 6, all 24 jurisdictions rendered
+PASS: callsign validation, priority, UTC day/night, 168 views, style switching, home and pan
+PASS: bounded messages and ACK, max lengths, delimiter, forbidden topics/control bytes
+PASS: MHz conversion, tuning steps, limits and bounded PCM/codec gain
+PASS: PCM16 raw measurement: independent ADCs, true RMS/peak and clip count
+PASS: forced ADC1/ADC2 diagnostics and independent TX AGC, peak limiter, hard mute, manual gain
+PASS: ES7210 stereo->mono decimation, DC blocker, opposite phase, active ADC selection, flat/clipped guards
+PASS: shared QWERTY stagger, all printable ASCII symbols, 3x4 integer/signed/decimal and hex keyboards, no overlapping targets or gap activations
+PASS: battery input, gauge, software calibration, stale readings, Wi-Fi bars
+time_mark: 8 checks, 0 failures
+PASS: real AXP2101 driver via I2C mock, ADC-only write, USB/battery presence, NVS guard/persistence and stale/error path
+PASS: PSRAM fail/disable, queue limit, idle/OTA, broker staging, publish/ACK/dedup, timeout, DMR metadata
+PASS: 42 fixed keys, native profile, factory AP, marker and partition map
+PASS: direct framebuffer, v3 fonts, World-first, foreground lifecycle, wake/screensaver policy, WiFi/reset, authenticated web
+127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=999&longitude=2 HTTP/1.1" 400 -
+127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /other HTTP/1.1" 404 -
+PASS: relay endpoint, coordinate validation, fixed HTTPS upstream and cache (mock upstream)
+PASS: LAN push payload, Basic auth and private IP restriction (mock HTTP)
+PASS: RC2 clock bounds/recovery, full-width patterns, manual credits, PSRAM JSON, bounded NVS cache and authenticated controls (source contracts)
+PASS: lazy PSRAM only, switch preflight, UART ownership, native profiles and Hoseline preservation (source contracts)
+PASS: unique web IDs, re-render, independent KEY3, geometry and general save payloads, independent unsaved drafts
+PASS: eight modes in LCD/web; new bridges PSRAM preflight and release; flags and touch rules
+PASS: messaging DOM data, text-only rendering, broker secret omitted and clear intent
+PASS: provincial callsign wiring for live/last-heard/developer-test, all styles and existing refresh limit
+PASS [fixture]/desktop.html: 47238 B response, max streamed chunk 5956 B
+PASS [fixture]/messages.html: 32293 B response, max streamed chunk 5956 B
+PASS [fixture]/power.html: 31834 B response, max streamed chunk 5956 B
+PASS: original streamed stylesheet, navbar, links, footer, theme, dialogs, route auth, unique IDs and hardware forms
+PASS: single-interval OTA and full PSRAM staging, separate received/written counters, PCM diagnostics, C2 lab removed, M17 retained, PSRAM allocations, reset and OTA telemetry, shared menu cards (source contracts)
+PASS: power service, cached web/UI, protected calibration and native menu
+PASS: six AMBE+2 bridge streams, 900 synthetic frames, eight mode masks, RF mappings and POCSAG bits
+PASS: 900 synthetic IMBE voice frames, VW/P25 bit-exact with silence padding
+PASS: local DIRECT DN/VW FICH, CSD, DCH, DG-ID, YSFD sequence/EOT, 5-slot IMBE and AMBE payloads, padding, exact legacy layouts, pacing and foreground resource scope
+PASS: QR generation
+REJECT: wrong board valid hash
+REJECT: no board valid hash
+REJECT: wrong chip valid hash
+REJECT: corrupt
+REJECT: truncated
+REJECT: appended marker
+REJECT: factory image
+PASS: image integrity/compatibility cases and activation guards (host)
+1/3: Verificando tabla de particiones de tu ESP32 (solo lectura).
+1/3: Verificando tabla de particiones de tu ESP32 (solo lectura).
+2/3: Grabando y verificando app0 en 0x20000 (app1 y NVS intactas).
+3/3: Restaurando selector OTA en 0x1e000 (solo otadata).
+PASS: USB recovery rejects corrupt package and mismatched table before writes; app0 then otadata only
+PASS: boot preflight, offline probation, quiet ACK, confirmation retry, actual state, wrong boot slot and wired install
+PASS: full PSRAM staging has zero flash writes while receiving, exactly one quiet interval through validation, exact image bytes and LCD release
+PASS: low PSRAM streaming fallback uses one quiet interval, refuses missing ACK before writes and preserves previous boot
+PASS actual C++ guard: owner lock, partial header, RF busy, truncated, foreign, wrong chip, mock verification failure, stage, cancel, activate.
+PASS: previous partition validation rejects RF busy, corrupt and foreign images
+boot_app0.bin: OK
+bootloader.bin: OK
+firmware.bin: OK
+firmware.factory.bin: OK
+partitions.bin: OK
+PASS: shared web/native callback, bounds, secret preservation, conflict, radio/OTA/RAM guards, PSRAM failure, language
+PASS: real directory adapter pagination, case-insensitive search, ID, favorite, empty and refresh
+PASS: direct YSF directory, search, result, explicit confirmation and return
+PASS: manual YSF from old directory ID, host/port/name editing, explicit mode change, submitted request and real-link state polling
+PASS: menu shortcuts, MHz keypad, simplex, unchanged RF fields, guard, confirm and return
+PASS: 67 forms / shared endpoints, applicable LCD categories, 8 groups, language and no additional task
+PASS: terminal bounded PCM / hex / gain / queue / rollover / YSF VW and DN framing
+PASS native packet framing: P25 records, NXDN voice/control, D-STAR DExtra/DCS/end
+PASS codec 1: 25 frames, nonzero PCM, maximum host encode 46 us / decode 23 us
+PASS codec 3: 25 frames, nonzero PCM, maximum host encode 19 us / decode 78 us
+PASS codec 4: 24 frames, nonzero PCM, maximum host encode 109 us / decode 55 us
+PASS codec 5: 24 frames, nonzero PCM, maximum host encode 538 us / decode 31 us
+PASS Codec2 1600 RX (320 samples)
+PASS: native AMBE vs DMR/YSF DN bit packing (1000 raw frames and native PCM encoded speech frames)
+PASS: native IMBE PCM -> YSF VW -> IMBE bit-exact and decode
+PASS: persisted interoperability settings, bounded YSF drain lease, OTA cancellation, foreground terminal unloading and background monitor
+PASS native terminal: real vocoder, RAM guard, physical PTT, RX/TX exclusion, OTA, mode change, explicit DMR TG, release and timeout
+PASS: AGC quiet/loud attenuation and recovery, limiter, clipping and mute; actual byte/packet/frame deltas, rollover, history and stale status
+PASS: real UDP write/end/read accounting, UART status, NAK, LOST, buffer validity, failures, stale guard
+PASS: real radio UDP counters, live LCD pages and meter region, protected status API, browser polling lifecycle and JavaScript syntax
+PASS: common indicator, splash nonblocking OTA preemption, protected activation, release URLs, WebFlasher privacy and guards
+PASS: OTA web actual segmented transfer, elapsed wait, no duplicate upload, activation only after validated status
+Host tests complete; hardware validation remains separate.

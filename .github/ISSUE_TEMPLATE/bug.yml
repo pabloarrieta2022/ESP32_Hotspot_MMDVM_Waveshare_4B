@@ -1,0 +1,44 @@
+name: Problema / Bug report
+description: Fallo reproducible del firmware Waveshare 4B
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No incluyas claves, tokens, configuraciones privadas o datos personales en logs.
+  - type: input
+    id: firmware
+    attributes:
+      label: Versión exacta del firmware
+      placeholder: v0.7.0-rc.2
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Revisión de Waveshare 4B, módem y versión
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Pasos para reproducir, resultado esperado y observado
+    validations:
+      required: true
+  - type: textarea
+    id: mem
+    attributes:
+      label: RAM libre, mínimo histórico, mayor bloque y PSRAM
+  - type: textarea
+    id: log
+    attributes:
+      label: Log serie 115200 sanitizado / diagnóstico
+      render: text
+  - type: checkboxes
+    id: check
+    attributes:
+      label: Confirmación
+      options:
+        - label: Verifiqué que es Waveshare ESP32-S3-Touch-LCD-4B y retiré contraseñas y secretos.
+          required: true
