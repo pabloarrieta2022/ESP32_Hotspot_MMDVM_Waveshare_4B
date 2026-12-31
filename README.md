@@ -8,7 +8,7 @@
 
 Hotspot de radio digital y terminal de voz autónomo para Waveshare ESP32-S3-Touch-LCD-4B
 
-[**Instalar desde el navegador**](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) · [**Firmware**](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0) · [**Manual**](docs/INDEX.md) · [English](README.en.md)
+[**Instalar desde el navegador**](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) · [**Descargar OTA 1.0.0**](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/download/v1.0.0/firmware.bin) · [**Release**](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0) · [**Manual**](docs/INDEX.md) · [English](README.en.md)
 
 ![Hardware](https://img.shields.io/badge/Hardware-Waveshare%204B-0E7490) ![Flash](https://img.shields.io/badge/Flash-16%20MiB-155e75) ![PSRAM](https://img.shields.io/badge/PSRAM-8%20MiB-155e75) ![Version](https://img.shields.io/badge/Release-1.0.0-22a06b)
 
@@ -39,14 +39,14 @@ Un único ESP32-S3 con pantalla táctil de 4 pulgadas, audio local, Wi-Fi y mód
 |---|---|
 | Abra el [WebFlasher](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) desde Chrome o Edge de escritorio. | Descargue [firmware.bin](docs/firmware/firmware.bin). |
 | Desconecte el módem. Use **USB TO UART**, confirme modelo y respaldo. El instalador principal comprueba ESP32-S3; el instalador alternativo incorpora comprobaciones adicionales. | Abra IP del hotspot → **System → Firmware**. Radio en espera, autenticación de administrador. |
-| Conecte, instale y espere verificación. **Borra todos los datos**; luego configure Wi-Fi e indicativo. | Subir y validar → **Activar y reiniciar**. Mantiene NVS y la partición anterior. Espere confirmación de arranque. |
+| Conecte, instale y espere verificación. **Puede borrar o reemplazar la configuración**; luego configure Wi-Fi e indicativo. El alternativo borra toda la Flash. | Subir y validar → **Activar y reiniciar**. Mantiene NVS y la partición anterior. Espere confirmación de arranque. |
 
 > [!IMPORTANT]
 > Solo Waveshare **ESP32-S3-Touch-LCD-4B N16R8**. No use otras placas Waveshare, ni imágenes del proyecto original. La verificación por USB reconoce el chip y Flash, no el modelo físico del LCD. No interrumpir alimentación ni escritura. Consulte [Instalación completa](docs/INSTALACION.md).
 
 ![Instalador alternativo, captura anterior](docs/images/webflasher-real.png)
 
-*Captura real del instalador ejecutado en un navegador sin una placa conectada. No es una demostración de flasheo físico.*
+*Captura real del instalador alternativo ejecutado en un navegador sin una placa conectada. No es una demostración de flasheo físico.*
 
 ## Hardware
 

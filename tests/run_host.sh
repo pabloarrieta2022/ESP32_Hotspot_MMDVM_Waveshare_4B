@@ -65,6 +65,7 @@ g++ -std=c++17 -O2 -Itests/host_terminal_stubs -I. tests/test_live_counters.cpp 
 "$tmp/test_live_counters"
 python tests/test_live_contract.py
 python tests/test_release1.py
+node tests/test_pages_installer.mjs
 node --check extras/radio-terminal/relay.cjs
 node tests/test_ota_ui.js
 echo "Host tests complete; hardware validation remains separate."

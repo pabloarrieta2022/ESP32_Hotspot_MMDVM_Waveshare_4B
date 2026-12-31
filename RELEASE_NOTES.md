@@ -10,3 +10,6 @@ Adaptación exclusiva para Waveshare ESP32-S3-Touch-LCD-4B N16R8, By Pablo Arrie
 - Instalador Web Serial sin contador ni telemetría de flasheos. Publicación estática desde main/docs.
 
 Consulte [BUILD_STATUS.txt](BUILD_STATUS.txt) y [VALIDACION](docs/VALIDACION.md) antes de instalar. La revisión física completa permanece pendiente.
+
+- Instalación principal igual a LCD-2 (ESP Web Tools, módulo local, GitHub Pages estático). Validación del binario por SHA-256; instalador alternativo 4B con comprobación de tamaño de Flash.
+- Republicación: no cambia el firmware Release 1.0.0. No se incluye telemetría de instalaciones.

@@ -21,3 +21,14 @@ for file,offset in [('bootloader.bin',0),('partitions.bin',0x8000),('boot_app0.b
     assert f[offset:offset+len(b)]==b,file
 assert len(a)<=0x600000
 print('PASS: published app/factory, offsets, board marker, version and SHA-256')
+
+pages=root/'docs'
+pm=json.loads((pages/'manifest.json').read_text())
+assert pm['version']=='v1.0.0'
+assert pm['builds']==[{'chipFamily':'ESP32-S3','parts':[{'path':'firmware/firmware.factory.bin?v=v1.0.0','offset':0}]}]
+assert (pages/'.nojekyll').is_file() and (pages/'vendor/install-button.js').is_file()
+assert 'manifest="./manifest.json?v=v1.0.0"' in (pages/'index.html').read_text()
+assert m['sha256'] in (pages/'install.js').read_text()
+for path in d.iterdir():
+    if path.is_file():assert (pages/'firmware'/path.name).read_bytes()==path.read_bytes(),path.name
+print('PASS: static docs Pages installer, exact ESP Web Tools manifest, same immutable firmware')

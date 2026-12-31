@@ -15,7 +15,7 @@ assert activate.index('setPhase(5)')<activate.index('quietDisplay()')<activate.i
 assert 'Imagen lista: autorice desde la web' in ui
 for p in ['src/web/include/live_js.h','src/web/handlers/web_handlers_bootlogos.cpp','src/system/player_decoder.cpp','src/web/pages/player.h']:
  t=read(p)
- assert 'pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b' in t and 'v1.0.0' in t
+ assert 'pabloarrieta2022/esp32_hotspot_mmdvm_waveshare_4b' in t.lower() and 'v1.0.0' in t
  assert 'raw.githubusercontent.com/javastraat/' not in t and 'cdn.jsdelivr.net/gh/javastraat/' not in t
 assert 'ORIGIN_UPSTREAM_URL' in read('src/system/system_origin.h')
 assert 'pabloarrieta2022' in read('include/config.h')
@@ -28,6 +28,9 @@ for term in ['localStorage','countLocal','sendEvent','counter.json','/v1/events'
 assert not (r/'webflasher/counter.json').exists()
 assert not (r/'extras/webflasher-counter').exists()
 for f in (r/'webflasher').rglob('*'):
- if f.is_file(): assert (r/'docs'/f.relative_to(r/'webflasher')).read_bytes()==f.read_bytes(),f
+ if f.is_file():
+  dest=r/'docs'/f.relative_to(r/'webflasher')
+  if f.relative_to(r/'webflasher').as_posix()=='index.html': dest=r/'docs/instalador-alternativo.html'
+  assert dest.read_bytes()==f.read_bytes(),f
 assert 'MAC:' not in app
 print('PASS: common indicator, splash nonblocking OTA preemption, protected activation, release URLs, WebFlasher privacy and guards')

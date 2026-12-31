@@ -4,3 +4,10 @@ PASS mock WebSerial success
 PASS mock WebSerial failure
 PASS mock WebSerial wrongchip
 PASS mock WebSerial badsha
+
+2026-12-31: primary ESP Web Tools installer bootstrap tested with mocks:
+PASS valid image and confirmation gate; invalid manifest, missing image,
+HTML instead of firmware, corrupt SHA-256, insecure context, mobile,
+unsupported browser all leave installation disabled.
+Verified both copies of 1.0.0 binary unchanged.
+Historical Chromium tests above correspond to the original (alternate) installer.

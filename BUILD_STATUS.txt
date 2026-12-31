@@ -22,3 +22,12 @@ does not establish physical validation of the new build. Runtime RAM/PSRAM,
 display noise, battery, audible audio, RF, WIRES-X, and OTA must be tested.
 No automatic external firmware update or device MAC telemetry.
 See docs/VALIDACION.md.
+
+2026-12-31: republication readiness (unchanged compiled 1.0.0 binaries).
+Full host regression suite rerun: SUCCESS, 80 PASS lines.
+Main WebFlasher uses local ESP Web Tools with pinned factory SHA-256,
+ESP32-S3 manifest, explicit model confirmation and same-origin assets.
+Alternate installer retains the original 4B chip/flash-size checks.
+Primary bootstrap tested in a simulated secure browser context:
+valid image, unsupported browser, wrong/missing manifest, missing/HTML/corrupt binary.
+No physical USB programming performed in this revision.

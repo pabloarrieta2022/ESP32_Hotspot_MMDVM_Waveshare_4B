@@ -7,7 +7,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 Handler=functools.partial(Quiet,directory=str(root/'docs'))
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=srv.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{srv.server_port}/'
+url=f'http://127.0.0.1:{srv.server_port}/instalador-alternativo.html'
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
  page=browser.new_page(viewport={'width':1360,'height':1120},device_scale_factor=1)

@@ -1,4 +1,4 @@
-name: Release 1.0.0
+name: Verify Release 1.0.0
 on:
   push:
     tags: ['v1.0.0']
@@ -14,26 +14,3 @@ jobs:
       - run: |
           cp webflasher/firmware/*.bin webflasher/firmware/SHA256SUMS.txt bin/
           bash tests/run_host.sh --with-bin
-  release:
-    if: github.ref == 'refs/tags/v1.0.0'
-    needs: verify
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - name: Package USB recovery with exact release images
-        run: |
-          mkdir -p /tmp/w4b-recovery
-          cp tools/usb_recovery/* LICENSE CREDITS.md THIRD_PARTY_NOTICES.md /tmp/w4b-recovery/
-          cp webflasher/firmware/{firmware.bin,partitions.bin,boot_app0.bin} /tmp/w4b-recovery/
-          (cd /tmp/w4b-recovery && sha256sum boot_app0.bin firmware.bin partitions.bin > SHA256SUMS.txt && zip -q "$GITHUB_WORKSPACE/ESP32-MMDVM-Waveshare-4B-v1.0.0-USB-Recovery.zip" *)
-      - name: Create release using exact WebFlasher images
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            echo 'Release already exists; not overwriting assets.'
-            exit 1
-          fi
-          gh release create v1.0.0 --verify-tag --title 'Release 1.0.0 · Waveshare 4B' --notes-file RELEASE_NOTES.md webflasher/firmware/*.bin webflasher/firmware/SHA256SUMS.txt ESP32-MMDVM-Waveshare-4B-v1.0.0-USB-Recovery.zip

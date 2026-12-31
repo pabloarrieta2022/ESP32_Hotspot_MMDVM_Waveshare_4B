@@ -12,15 +12,15 @@ Este firmware está destinado únicamente a la Waveshare **ESP32-S3-Touch-LCD-4B
 
 1. Desconecte el módem con la alimentación apagada. Conecte la placa con un cable **USB de datos** al puerto **USB TO UART**.
 2. En una computadora, abra [WebFlasher](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) mediante Chrome o Edge con soporte Web Serial. Cierre monitores serie y aplicaciones que usen el puerto.
-3. Confirme modelo físico exacto y respaldo: esta instalación **borra todo el contenido de Flash**, NVS y archivos incluidos. Si ya tiene el hotspot operativo, use OTA.
-4. Pulse **Conectar dispositivo** y seleccione el puerto. Comprueba ESP32-S3, Flash 16 MiB y estado compatible del modo de arranque; no puede verificar el LCD/PSRAM por sí solo.
+3. Confirme modelo físico exacto y respaldo: esta instalación puede borrar o reemplazar la configuración. El instalador alternativo borra toda la Flash, NVS y archivos incluidos. Si ya tiene el hotspot operativo, use OTA.
+4. Pulse **Conectar dispositivo** y seleccione el puerto. Verifica la imagen por SHA-256 y la familia ESP32-S3. Si querés verificar además los 16 MiB de Flash, usá el instalador alternativo de la misma página; el modelo LCD/PSRAM se confirma físicamente.
 5. Una vez verificado el SHA-256 del archivo, pulse **Instalar firmware**. No desconecte hasta completar la escritura y verificación.
 6. El equipo reinicia; si no lo hace automáticamente, reinicie normalmente, sin BOOT pulsado. La pantalla de presentación dura aproximadamente 6 s si está habilitada.
 7. Si no había configuración, asóciese al SoftAP indicado por el LCD/QR o configure desde Menú → Red. Complete indicativo/ID y frecuencia de operación; conecte el módem con el equipo apagado.
 
 ![Captura real del WebFlasher](images/webflasher-real.png)
 
-*Captura del instalador ejecutado en un navegador sin hardware conectado.*
+*Captura del instalador alternativo ejecutado en un navegador sin hardware conectado.*
 
 Si no aparece el puerto, compruebe el cable y el controlador USB-UART de la placa. Para entrar manualmente al modo descarga, mantenga BOOT mientras conecta alimentación al puerto UART y suéltelo. No utilice el USB nativo con GPIO19/20 ocupados.
 

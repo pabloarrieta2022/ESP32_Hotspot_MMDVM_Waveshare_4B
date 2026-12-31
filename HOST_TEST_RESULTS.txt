@@ -42,11 +42,11 @@ PASS: real AXP2101 driver via I2C mock, ADC-only write, USB/battery presence, NV
 PASS: PSRAM fail/disable, queue limit, idle/OTA, broker staging, publish/ACK/dedup, timeout, DMR metadata
 PASS: 42 fixed keys, native profile, factory AP, marker and partition map
 PASS: direct framebuffer, v3 fonts, World-first, foreground lifecycle, wake/screensaver policy, WiFi/reset, authenticated web
-127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /health HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=999&longitude=2 HTTP/1.1" 400 -
-127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
-127.0.0.1 - - [30/Dec/2026 14:17:48] "GET /other HTTP/1.1" 404 -
+127.0.0.1 - - [31/Dec/2026 11:53:04] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 11:53:04] "GET /weather?latitude=999&longitude=2 HTTP/1.1" 400 -
+127.0.0.1 - - [31/Dec/2026 11:53:04] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 11:53:04] "GET /weather?latitude=-32.95&longitude=-60.67 HTTP/1.1" 200 -
+127.0.0.1 - - [31/Dec/2026 11:53:04] "GET /other HTTP/1.1" 404 -
 PASS: relay endpoint, coordinate validation, fixed HTTPS upstream and cache (mock upstream)
 PASS: LAN push payload, Basic auth and private IP restriction (mock HTTP)
 PASS: RC2 clock bounds/recovery, full-width patterns, manual credits, PSRAM JSON, bounded NVS cache and authenticated controls (source contracts)
@@ -55,9 +55,9 @@ PASS: unique web IDs, re-render, independent KEY3, geometry and general save pay
 PASS: eight modes in LCD/web; new bridges PSRAM preflight and release; flags and touch rules
 PASS: messaging DOM data, text-only rendering, broker secret omitted and clear intent
 PASS: provincial callsign wiring for live/last-heard/developer-test, all styles and existing refresh limit
-PASS [fixture]/desktop.html: 47238 B response, max streamed chunk 5956 B
-PASS [fixture]/messages.html: 32293 B response, max streamed chunk 5956 B
-PASS [fixture]/power.html: 31834 B response, max streamed chunk 5956 B
+PASS /tmp/tmp0anihw8q/desktop.html: 47238 B response, max streamed chunk 5956 B
+PASS /tmp/tmp0anihw8q/messages.html: 32293 B response, max streamed chunk 5956 B
+PASS /tmp/tmp0anihw8q/power.html: 31834 B response, max streamed chunk 5956 B
 PASS: original streamed stylesheet, navbar, links, footer, theme, dialogs, route auth, unique IDs and hardware forms
 PASS: single-interval OTA and full PSRAM staging, separate received/written counters, PCM diagnostics, C2 lab removed, M17 retained, PSRAM allocations, reset and OTA telemetry, shared menu cards (source contracts)
 PASS: power service, cached web/UI, protected calibration and native menu
@@ -96,10 +96,10 @@ PASS: menu shortcuts, MHz keypad, simplex, unchanged RF fields, guard, confirm a
 PASS: 67 forms / shared endpoints, applicable LCD categories, 8 groups, language and no additional task
 PASS: terminal bounded PCM / hex / gain / queue / rollover / YSF VW and DN framing
 PASS native packet framing: P25 records, NXDN voice/control, D-STAR DExtra/DCS/end
-PASS codec 1: 25 frames, nonzero PCM, maximum host encode 46 us / decode 23 us
-PASS codec 3: 25 frames, nonzero PCM, maximum host encode 19 us / decode 78 us
-PASS codec 4: 24 frames, nonzero PCM, maximum host encode 109 us / decode 55 us
-PASS codec 5: 24 frames, nonzero PCM, maximum host encode 538 us / decode 31 us
+PASS codec 1: 25 frames, nonzero PCM, maximum host encode 45 us / decode 35 us
+PASS codec 3: 25 frames, nonzero PCM, maximum host encode 44 us / decode 10 us
+PASS codec 4: 24 frames, nonzero PCM, maximum host encode 198 us / decode 17 us
+PASS codec 5: 24 frames, nonzero PCM, maximum host encode 74 us / decode 14 us
 PASS Codec2 1600 RX (320 samples)
 PASS: native AMBE vs DMR/YSF DN bit packing (1000 raw frames and native PCM encoded speech frames)
 PASS: native IMBE PCM -> YSF VW -> IMBE bit-exact and decode
@@ -109,5 +109,14 @@ PASS: AGC quiet/loud attenuation and recovery, limiter, clipping and mute; actua
 PASS: real UDP write/end/read accounting, UART status, NAK, LOST, buffer validity, failures, stale guard
 PASS: real radio UDP counters, live LCD pages and meter region, protected status API, browser polling lifecycle and JavaScript syntax
 PASS: common indicator, splash nonblocking OTA preemption, protected activation, release URLs, WebFlasher privacy and guards
+PASS Pages install: valid Firmware 1.0.0 verificado (SHA-256). Confirmá el modelo y elegí el puerto USB.
+PASS Pages install: insecure Abrí la dirección HTTPS del instalador en Chrome o Edge.
+PASS Pages install: mobile Para instalar por USB, abrí esta página en Chrome o Edge de escritorio.
+PASS Pages install: unsupported Para instalar por USB, abrí esta página en Chrome o Edge de escritorio.
+PASS Pages install: manifest No se pudo preparar el instalador. Recargá la página y volvé a probar.
+PASS Pages install: missingManifest No se pudo preparar el instalador. Recargá la página y volvé a probar.
+PASS Pages install: missingImage No está disponible el archivo de instalación de esta versión.
+PASS Pages install: notBinary No está disponible el archivo de instalación de esta versión.
+PASS Pages install: corrupt El archivo no coincide con la Release 1.0.0. Instalación bloqueada.
 PASS: OTA web actual segmented transfer, elapsed wait, no duplicate upload, activation only after validated status
 Host tests complete; hardware validation remains separate.

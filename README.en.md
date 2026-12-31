@@ -4,7 +4,7 @@
 
 **Release 1.0.0 · By Pablo Arrieta © 2027**
 
-[Install via browser](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) · [Local installer (Windows)](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/download/v1.0.0/ESP32-MMDVM-Waveshare-4B-v1.0.0-WebFlasher-Local.zip) · [Firmware](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0) · [Español](README.md)
+[Install via browser](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) · [Firmware](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0) · [Español](README.md)
 
 </div>
 
@@ -14,7 +14,7 @@ Independent amateur-radio port of ESP32 MMDVM Hotspot by PD2EMC and PD8JO, speci
 
 *Manufacturer photograph: [Waveshare](https://docs.waveshare.com/ESP32-S3-Touch-LCD-4B).*
 
-- **Fresh installation:** desktop Chrome/Edge, USB TO UART, disconnect the modem, verify model, back up existing data and use WebFlasher. It erases the entire flash. The chip/flash check cannot identify the exact LCD hardware.
+- **Fresh installation:** desktop Chrome/Edge, USB TO UART, disconnect the modem, verify model, back up existing data and use WebFlasher. The primary installer may erase or replace configuration. The alternative installer checks 16 MiB flash and erases the entire flash. Neither can identify the exact LCD hardware automatically.
 - **Update existing W4B installation:** upload only the dedicated `firmware.bin` in System → Firmware, validate, activate and restart. Do not use the factory image or upstream binaries for OTA. Preserve power and wait for boot confirmation.
 - **Build:** PlatformIO, `pio run -e waveshare-4b`; see [installation](docs/INSTALACION.md) for detailed commands.
 - **UART:** GPIO19 RX ← modem TX, GPIO20 TX → modem RX, GND common; 3.3 V TTL. Native USB shares these pins and must not be used with the modem connected.

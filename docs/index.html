@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Instalador web y guía de cableado del hotspot MMDVM para Waveshare ESP32-S3-Touch-LCD-4B.">
-  <title>Waveshare LCD-4B · Instalador MMDVM Hotspot CE</title>
+  <title>Waveshare 4B · Instalador ESP32 MMDVM Hotspot</title>
   <link rel="stylesheet" href="./install.css">
   <script type="module" src="./install.js"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="project-name" href="./">MMDVM Hotspot CE</a>
+      <a class="project-name" href="./">ESP32 MMDVM Hotspot · 4B</a>
       <nav aria-label="Secciones">
         <a href="#instalar">Instalar</a>
         <a href="#cableado">Cableado</a>
@@ -23,8 +23,8 @@
 
   <main class="wrap">
     <div class="intro">
-      <h1>Waveshare LCD-4B</h1>
-      <p>Firmware MMDVM para la ESP32-S3-Touch-LCD-4B.</p>
+      <h1>Waveshare Touch LCD-4B</h1>
+      <p>Firmware MMDVM exclusivo para la ESP32-S3-Touch-LCD-4B N16R8 · 16 MiB Flash · 8 MiB PSRAM.</p>
       <p class="version"><a href="https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b">1.0.0</a> · Validación física pendiente</p>
     </div>
 
@@ -38,11 +38,11 @@
           <li>Seguí el diálogo del instalador. Al terminar, pulsá <kbd>RESET</kbd> si la placa no reinicia sola.</li>
         </ol>
         <div class="actions">
-          <label class="confirm"><input type="checkbox" id="confirm"> <span>Confirmo que es una LCD-4B y que la instalación puede borrar o reemplazar la configuración guardada; hice un respaldo.</span></label>
+          <label class="confirm"><input type="checkbox" id="confirm"> <span>Confirmo que mi placa es la Waveshare ESP32-S3-Touch-LCD-4B N16R8, no una LCD-2 ni otra ESP32-S3. Tengo respaldo y acepto la posible pérdida de configuración.</span></label>
           <esp-web-install-button manifest="./manifest.json?v=v1.0.0" hidden>
             <button slot="activate" id="install" type="button" disabled>Conectar e instalar</button>
           </esp-web-install-button>
-          <p><a href="./instalador-alternativo.html">Instalador alternativo 4B con verificaciones adicionales</a></p>
+          <p><a href="./instalador-alternativo.html">Instalador alternativo con detección del tamaño de Flash y borrado completo</a></p>
           <p id="status" role="status">Comprobando el instalador…</p>
           <noscript>Activá JavaScript para usar el instalador.</noscript>
         </div>
@@ -56,7 +56,8 @@
         <h2 id="update-title">¿Ya usás este firmware?</h2>
         <p>Para conservar tu configuración, cargá el binario de actualización desde el panel del hotspot.</p>
         <p class="menu-path">System → Firmware → Subir y validar → Activar y reiniciar</p>
-        <p><a href="./firmware/firmware.bin" download>Descargar firmware de actualización</a></p>
+        <p><a href="./firmware/firmware.bin" download>Descargar firmware OTA 1.0.0</a></p>
+        <p><a href="./firmware/firmware.factory.bin" download>Imagen Factory 1.0.0 (solo USB)</a> · <a href="./firmware/SHA256SUMS.txt">SHA-256</a></p>
         <p><a href="https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases">Ver versiones y cambios en GitHub</a></p>
       </aside>
     </div>
@@ -69,7 +70,7 @@
 
   <footer class="wrap">
     <div class="footer-links">
-      <a href="https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/archive/refs/heads/main.zip" download>Código fuente</a>
+      <a href="https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/archive/refs/tags/v1.0.0.zip" download>Código fuente</a>
       <a href="./LICENSE.txt">Licencia</a>
       <a href="./THIRD_PARTY_NOTICES.md">Créditos</a>
     </div>
