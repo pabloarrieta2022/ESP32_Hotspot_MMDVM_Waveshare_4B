@@ -29,7 +29,18 @@ public:
 };
 #include <cstdlib>
 #include <cstdio>
+// glibc >= 2.38 already provides strlcpy; do not redeclare it.
+#if defined(__GLIBC_PREREQ)
+# if !__GLIBC_PREREQ(2, 38)
+#  define W4B_HOST_STRLCPY_FALLBACK
+# endif
+#else
+# define W4B_HOST_STRLCPY_FALLBACK
+#endif
+#ifdef W4B_HOST_STRLCPY_FALLBACK
 inline size_t strlcpy(char *d,const char*s,size_t cap){size_t n=strlen(s);if(cap){size_t z=n<cap-1?n:cap-1;memcpy(d,s,z);d[z]=0;}return n;}
+# undef W4B_HOST_STRLCPY_FALLBACK
+#endif
 using TaskHandle_t=void*;
 using QueueHandle_t=void*;
 using portMUX_TYPE=int;
