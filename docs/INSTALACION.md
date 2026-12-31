@@ -11,7 +11,7 @@ Este firmware está destinado únicamente a la Waveshare **ESP32-S3-Touch-LCD-4B
 *Imagen oficial de Waveshare. Utilizar USB TO UART.*
 
 1. Desconecte el módem con la alimentación apagada. Conecte la placa con un cable **USB de datos** al puerto **USB TO UART**.
-2. En una computadora, abra [WebFlasher](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) mediante Chrome o Edge con soporte Web Serial. Cierre monitores serie y aplicaciones que usen el puerto.
+2. En una computadora, abra [WebFlasher](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4B/) mediante Chrome o Edge con soporte Web Serial. Cierre monitores serie y aplicaciones que usen el puerto.
 3. Confirme modelo físico exacto y respaldo: esta instalación puede borrar o reemplazar la configuración. El instalador alternativo borra toda la Flash, NVS y archivos incluidos. Si ya tiene el hotspot operativo, use OTA.
 4. Pulse **Conectar dispositivo** y seleccione el puerto. Verifica la imagen por SHA-256 y la familia ESP32-S3. Si querés verificar además los 16 MiB de Flash, usá el instalador alternativo de la misma página; el modelo LCD/PSRAM se confirma físicamente.
 5. Una vez verificado el SHA-256 del archivo, pulse **Instalar firmware**. No desconecte hasta completar la escritura y verificación.
@@ -29,7 +29,7 @@ Si no aparece el puerto, compruebe el cable y el controlador USB-UART de la plac
 Esta ruta conserva la configuración cuando la tabla de particiones W4B ya es compatible.
 
 1. Guarde un respaldo de la configuración y asegúrese de tener a mano el firmware anterior.
-2. Descargue el archivo [firmware.bin](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/download/v1.0.0/firmware.bin). No use `firmware.factory.bin` ni un ZIP.
+2. Descargue el archivo [firmware.bin](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B/releases/download/v1.0.0/firmware.bin). No use `firmware.factory.bin` ni un ZIP.
 3. Entre como administrador al panel IP del hotspot → **System → Firmware**.
 4. Con radio en reposo, seleccione el archivo y pulse **Subir y validar**. Por defecto se transmite de forma directa; se puede elegir staging PSRAM si hay espacio contiguo suficiente.
 5. El LCD indica recepción, escritura y verificación. Por seguridad, la señal RGB se detiene durante el acceso a Flash; es posible una pausa negra breve o prolongada según el tamaño y método. La web muestra progreso y tiempo de espera. No vuelva a enviar el archivo automáticamente ni corte alimentación.

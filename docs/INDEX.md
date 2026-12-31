@@ -13,8 +13,8 @@
 9. [Validación](VALIDACION.md)
 10. [Licencia, créditos y avisos](LICENCIA.md)
 
-Sitio del proyecto: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b  
-Firmware propio: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0
+Sitio del proyecto: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B  
+Firmware propio: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B/releases/tag/v1.0.0
 
 Las fotografías del hardware provienen del fabricante. La captura del WebFlasher proviene de la ejecución real de la interfaz. No se presentan renders como fotos de la placa ni se simulan resultados de pruebas físicas.
 

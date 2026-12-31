@@ -6,7 +6,7 @@
 El texto vinculante es [LICENSE](../LICENSE), conservado íntegramente de la base. Amateur Radio Non-Commercial License: uso por radioaficionados con licencia, no comercial, conservación de créditos y condiciones de redistribución con código fuente. No es MIT, GPL, Apache ni una licencia de código abierto aprobada por OSI.
 
 Firmware, documentación y soporte para Waveshare 4B:  
-https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b
+https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B
 
 El [proyecto original de PD2EMC y PD8JO](https://github.com/javastraat/esp32_mmdvm_hotspot) se referencia exclusivamente para créditos y contacto licenciante, no para descargar firmware de este port. El contacto de licencia comercial del original permanece en el texto de licencia.
 

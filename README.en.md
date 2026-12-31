@@ -4,7 +4,7 @@
 
 **Release 1.0.0 · By Pablo Arrieta © 2027**
 
-[Install via browser](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4b/) · [Firmware](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b/releases/tag/v1.0.0) · [Español](README.md)
+[Install via browser](https://pabloarrieta2022.github.io/ESP32_Hotspot_MMDVM_Waveshare_4B/) · [Firmware](https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B/releases/tag/v1.0.0) · [Español](README.md)
 
 </div>
 

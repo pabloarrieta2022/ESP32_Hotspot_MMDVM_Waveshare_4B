@@ -36,6 +36,6 @@ la flash. El kit no recupera configuracion ya perdida ni una tabla distinta.
 No se ha probado fisicamente en una placa: cotejo de tabla, imagen y
 rangos, pruebas host y compilacion si; el resultado fisico debe verificarse.
 
-Soporte y firmware: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4b
+Soporte y firmware: https://github.com/pabloarrieta2022/ESP32_Hotspot_MMDVM_Waveshare_4B
 Credito proyecto original: PD2EMC y PD8JO.
 Adaptacion Waveshare 4B: Pablo Arrieta.
