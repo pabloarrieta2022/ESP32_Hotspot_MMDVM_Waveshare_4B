@@ -82,7 +82,7 @@ Los binarios del instalador están en [webflasher/firmware](webflasher/firmware/
 ## Créditos
 
 <div align="center">
-<img src="docs/images/logos/lu5fb.png" alt="Círculo de Radioaficionados LU5FB" width="154">
+<img src="docs/images/logos/lu5fb.png" alt="Círculo de Radioaficionados LU5FB" width="157">
 <img src="docs/images/logos/digital-voice-argentina-link.png" alt="Digital Voice Argentina Link" width="440">
 </div>
 
